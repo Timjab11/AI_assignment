@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>CODEXIS AI Search</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .res { margin: 1rem 0; padding: .75rem; border: 1px solid #ddd; border-radius: 8px; }
+    small { color: #666; }
+  </style>
+</head>
+<body>
+  <h1>CODEXIS – AI asistované vyhledávání</h1>
+  <form method="get" action="/">
+    <input type="text" name="q" placeholder="Zadejte dotaz" th:value="${q}" style="width:60%"/>
+    <input type="number" name="limit" min="1" max="100" th:value="${limit}" style="width:6rem"/>
+    <button type="submit">Hledat</button>
+  </form>
+  <div th:if="${#lists.isEmpty(results)}">
+    <p><i>Zadejte dotaz, např. "náhrada škody" nebo "usmrcení z nedbalosti".</i></p>
+  </div>
+  <div th:if="${answer}">
+    <h3>AI odpověď</h3>
+    <div class="res" th:text="${answer}">Zde bude odpověď modelu…</div>
+  </div>
+  <div th:if="${!#lists.isEmpty(results)}">
+    <h3>Výsledky</h3>
+    <div th:each="r: ${results}" class="res">
+      <strong th:text="${r.doc.title}">Název</strong>
+      <small> (skóre <span th:text="${r.score}">0</span>)</small>
+      <div th:text="${#strings.abbreviate(r.doc.text, 220)}">Ukázka textu…</div>
+    </div>
+  </div>
+
+  <div th:if="${!#lists.isEmpty(lawResults)}">
+    <h3>Zákony</h3>
+    <div th:each="r: ${lawResults}" class="res">
+      <a th:href="@{'/laws/' + ${r.law.id}}"><strong th:text="${r.law.title}">Název zákona</strong></a>
+      <small>
+        (<span th:text="${r.law.abbr}">ABBR</span>)
+        <span th:text="${r.law.designation}">zákon č. …</span>
+        — skóre <span th:text="${r.score}">0</span>
+      </small>
+      <div th:if="${r.law.sections != null and !#lists.isEmpty(r.law.sections)}">
+        <div><em th:text="${r.law.sections.get(0).id}">§ …</em> – <span th:text="${#strings.abbreviate(r.law.sections.get(0).text, 220)}">Sekce…</span></div>
+      </div>
+      <div th:if="${r.law.sections == null || #lists.isEmpty(r.law.sections)}" th:text="${#strings.abbreviate(r.law.text, 220)}">Popis…</div>
+    </div>
+  </div>
+
+  <div th:if="${!#lists.isEmpty(sectionHits)}">
+    <h3>Relevantní paragrafy</h3>
+    <div th:each="h: ${sectionHits}" class="res">
+      <a th:href="@{'/laws/' + ${h.law.id}}">
+        <strong>
+          <span th:text="${h.law.abbr != null ? h.law.abbr : h.law.title}">Zákon</span>
+          — <span th:text="${h.section.id}">§ …</span>
+        </strong>
+      </a>
+      <div th:text="${#strings.abbreviate(h.section.text, 280)}">Text paragrafu…</div>
+    </div>
+  </div>
+</body>
+</html>

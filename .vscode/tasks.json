@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Maven Project",
+			"type": "shell",
+			"command": "mvn",
+			"args": [
+				"-q",
+				"-e",
+				"-DskipTests",
+				"clean",
+				"package"
+			],
+			"isBackground": false,
+			"problemMatcher": [
+				"$maven"
+			],
+			"group": "build"
+		}
+	]
+}

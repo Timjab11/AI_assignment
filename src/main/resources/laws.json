@@ -1,0 +1,200 @@
+[
+  {
+    "id": "OZ-89-2012",
+    "designation": "zákon č. 89/2012 Sb., občanský zákoník",
+    "abbr": "OZ",
+    "title": "Občanský zákoník",
+    "text": "Soukromé právo upravující postavení osob, věcná práva, závazky a dědické právo.",
+    "sections": [
+      {"id": "§ 81", "heading": "Ochrana osobnosti", "text": "Chráněna je přirozená práva člověka, zejména jeho život a důstojnost."},
+      {"id": "§ 2910", "heading": "Obecná prevenční povinnost", "text": "Kdo poruší zákonnou povinnost, nahradí škodu způsobenou tímto porušením."},
+      {"id": "§ 2951", "heading": "Způsob náhrady", "text": "Škoda se nahrazuje uvedením do předešlého stavu nebo v penězích."}
+    ]
+  },
+  {
+    "id": "TZ-40-2009",
+    "designation": "zákon č. 40/2009 Sb., trestní zákoník",
+    "abbr": "TZ",
+    "title": "Trestní zákoník",
+    "text": "Stanoví trestné činy a tresty za jejich spáchání.",
+    "sections": [
+      {"id": "§ 140", "heading": "Vražda", "text": "Kdo jiného úmyslně usmrtí, bude potrestán odnětím svobody."},
+      {"id": "§ 143", "heading": "Usmrcení z nedbalosti", "text": "Kdo jinému z nedbalosti způsobí smrt, bude potrestán..."}
+    ]
+  },
+  {
+    "id": "TR-141-1961",
+    "designation": "zákon č. 141/1961 Sb., o trestním řízení soudním (trestní řád)",
+    "abbr": "TŘ",
+    "title": "Trestní řád",
+    "text": "Upravuje postup orgánů činných v trestním řízení.",
+    "sections": [
+      {"id": "§ 2", "heading": "Zásady trestního řízení", "text": "Trestní věci musí být náležitě zjištěny, aby o nich bylo rozhodnuto spravedlivě."},
+      {"id": "§ 160", "heading": "Zahájení trestního stíhání", "text": "Policie zahájí trestní stíhání, nasvědčují-li zjištěné skutečnosti."}
+    ]
+  },
+  {
+    "id": "ZP-262-2006",
+    "designation": "zákon č. 262/2006 Sb., zákoník práce",
+    "abbr": "ZP",
+    "title": "Zákoník práce",
+    "text": "Upravuje pracovněprávní vztahy, bezpečnost práce a náhradu újmy.",
+    "sections": [
+      {"id": "§ 34", "heading": "Pracovní smlouva", "text": "Pracovní smlouva musí obsahovat druh práce, místo výkonu práce a den nástupu."},
+      {"id": "§ 101", "heading": "Bezpečnost a ochrana zdraví", "text": "Zaměstnavatel je povinen zajišťovat bezpečné pracovní podmínky."}
+    ]
+  },
+  {
+    "id": "OSR-99-1963",
+    "designation": "zákon č. 99/1963 Sb., občanský soudní řád",
+    "abbr": "OSŘ",
+    "title": "Občanský soudní řád",
+    "text": "Upravuje postup soudů v občanském soudním řízení.",
+    "sections": [
+      {"id": "§ 1", "heading": "Působnost", "text": "Tento zákon upravuje řízení v občanskoprávních věcech."},
+      {"id": "§ 153", "heading": "Rozsudek", "text": "Soud rozhoduje ve věci rozsudkem."}
+    ]
+  },
+  {
+    "id": "SPR-500-2004",
+    "designation": "zákon č. 500/2004 Sb., správní řád",
+    "abbr": "SŘ",
+    "title": "Správní řád",
+    "text": "Upravuje postup správních orgánů a práva účastníků.",
+    "sections": [
+      {"id": "§ 2", "heading": "Zásady činnosti", "text": "Správní orgány postupují v souladu se zákony a ochranou práv osob."},
+      {"id": "§ 68", "heading": "Náležitosti rozhodnutí", "text": "Rozhodnutí obsahuje výrok, odůvodnění a poučení."}
+    ]
+  },
+  {
+    "id": "DR-280-2009",
+    "designation": "zákon č. 280/2009 Sb., daňový řád",
+    "abbr": "DŘ",
+    "title": "Daňový řád",
+    "text": "Upravuje správu daní a práva a povinnosti daňových subjektů.",
+    "sections": [
+      {"id": "§ 145", "heading": "Doměření daně", "text": "Správce daně může doměřit daň v zákonné lhůtě."}
+    ]
+  },
+  {
+    "id": "DPH-235-2004",
+    "designation": "zákon č. 235/2004 Sb., o dani z přidané hodnoty",
+    "abbr": "DPH",
+    "title": "Zákon o DPH",
+    "text": "Upravuje daň z přidané hodnoty, plnění, sazby a osvobození.",
+    "sections": [
+      {"id": "§ 47", "heading": "Sazby daně", "text": "Základní a snížené sazby daně z přidané hodnoty."}
+    ]
+  },
+  {
+    "id": "INFO-106-1999",
+    "designation": "zákon č. 106/1999 Sb., o svobodném přístupu k informacím",
+    "abbr": "InfZ",
+    "title": "Zákon o svobodném přístupu k informacím",
+    "text": "Zakládá právo na informace a postup jejich poskytování veřejnými institucemi.",
+    "sections": [
+      {"id": "§ 13", "heading": "Způsob podání žádosti", "text": "Žádost lze podat písemně nebo elektronicky."}
+    ]
+  },
+  {
+    "id": "OOÚ-110-2019",
+    "designation": "zákon č. 110/2019 Sb., o zpracování osobních údajů",
+    "abbr": "ZOOÚ",
+    "title": "Zpracování osobních údajů",
+    "text": "Provádí GDPR a upravuje zpracování osobních údajů v ČR.",
+    "sections": [
+      {"id": "§ 5", "heading": "Základní zásady", "text": "Zpracování musí být zákonné, transparentní a přiměřené účelu."}
+    ]
+  },
+  {
+    "id": "VZ-134-2016",
+    "designation": "zákon č. 134/2016 Sb., o zadávání veřejných zakázek",
+    "abbr": "ZZVZ",
+    "title": "Zákon o zadávání veřejných zakázek",
+    "text": "Upravuje pravidla a postupy pro zadávání veřejných zakázek.",
+    "sections": [
+      {"id": "§ 6", "heading": "Zásady zadávání", "text": "Transparentnost, rovné zacházení a nediskriminace."}
+    ]
+  },
+  {
+    "id": "ZS-372-2011",
+    "designation": "zákon č. 372/2011 Sb., o zdravotních službách",
+    "abbr": "Zzs",
+    "title": "Zdravotní služby",
+    "text": "Práva pacientů a podmínky poskytování zdravotních služeb.",
+    "sections": [
+      {"id": "§ 28", "heading": "Práva pacienta", "text": "Pacient má právo na informace o svém zdravotním stavu."}
+    ]
+  },
+  {
+    "id": "VZP-48-1997",
+    "designation": "zákon č. 48/1997 Sb., o veřejném zdravotním pojištění",
+    "abbr": "VZP",
+    "title": "Veřejné zdravotní pojištění",
+    "text": "Vymezuje systém veřejného zdravotního pojištění a úhrady péče.",
+    "sections": [
+      {"id": "§ 11", "heading": "Pojištěnec", "text": "Práva a povinnosti pojištěnce."}
+    ]
+  },
+  {
+    "id": "MATR-301-2000",
+    "designation": "zákon č. 301/2000 Sb., o matrikách, jménu a příjmení",
+    "abbr": "MatrZ",
+    "title": "Matriky, jméno a příjmení",
+    "text": "Upravuje vedení matrik narození, manželství a úmrtí.",
+    "sections": [
+      {"id": "§ 2", "heading": "Vedení matrik", "text": "Matriky vedou matriční úřady."}
+    ]
+  },
+  {
+    "id": "PKT-256-2004",
+    "designation": "zákon č. 256/2004 Sb., o podnikání na kapitálovém trhu",
+    "abbr": "ZPKT",
+    "title": "Podnikání na kapitálovém trhu",
+    "text": "Upravuje činnost obchodníků s cennými papíry a další subjekty trhu.",
+    "sections": [
+      {"id": "§ 5", "heading": "Investiční služby", "text": "Vymezení hlavních a doplňkových investičních služeb."}
+    ]
+  },
+  {
+    "id": "UCT-563-1991",
+    "designation": "zákon č. 563/1991 Sb., o účetnictví",
+    "abbr": "ÚčZ",
+    "title": "Účetnictví",
+    "text": "Upravuje vedení účetnictví účetními jednotkami.",
+    "sections": [
+      {"id": "§ 7", "heading": "Věrný a poctivý obraz", "text": "Účetnictví musí podávat věrný a poctivý obraz předmětu účetnictví."}
+    ]
+  },
+  {
+    "id": "DP-586-1992",
+    "designation": "zákon č. 586/1992 Sb., o daních z příjmů",
+    "abbr": "ZDP",
+    "title": "Daně z příjmů",
+    "text": "Upravuje daň z příjmů fyzických i právnických osob.",
+    "sections": [
+      {"id": "§ 15", "heading": "Nezdanitelné části základu daně", "text": "Vymezení nezdanitelných částí a odčitatelných položek."}
+    ]
+  },
+  {
+    "id": "SU-427-2015",
+    "designation": "zákon č. 257/2016 Sb., o spotřebitelském úvěru",
+    "abbr": "ZSÚ",
+    "title": "Spotřebitelský úvěr",
+    "text": "Upravuje poskytování spotřebitelských úvěrů a ochranu spotřebitele.",
+    "sections": [
+      {"id": "§ 99", "heading": "Informační povinnost", "text": "Poskytovatel je povinen sdělit spotřebiteli podstatné informace."}
+    ]
+  },
+  {
+    "id": "POL-273-2008",
+    "designation": "zákon č. 273/2008 Sb., o Policii České republiky",
+    "abbr": "PolZ",
+    "title": "Policie České republiky",
+    "text": "Upravuje působnost, oprávnění a povinnosti Policie ČR.",
+    "sections": [
+      {"id": "§ 2", "heading": "Působnost", "text": "Policie zajišťuje ochranu bezpečnosti osob a majetku."}
+    ]
+  }
+]
+

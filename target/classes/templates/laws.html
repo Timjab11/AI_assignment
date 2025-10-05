@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Seznam zákonů</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .row { padding:.5rem 0; border-bottom:1px solid #eee; }
+    .muted { color:#666; }
+  </style>
+</head>
+<body>
+<h1>Zákony</h1>
+<p class="muted">Tento seznam zobrazuje zákony načtené aplikací. Kliknutím zobrazíte detail.</p>
+<div th:each="l: ${laws}" class="row">
+  <a th:href="@{'/laws/' + ${l.id}}"><strong th:text="${l.title}">Název</strong></a>
+  <div class="muted">
+    <span th:text="${l.abbr}">ABBR</span> — <span th:text="${l.designation}">zákon č. …</span>
+  </div>
+</div>
+</body>
+</html>

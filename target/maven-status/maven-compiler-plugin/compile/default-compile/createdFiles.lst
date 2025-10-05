@@ -1,0 +1,17 @@
+codexis\repo\CaseRepository.class
+codexis\Application.class
+codexis\model\LawDocument$Section.class
+codexis\service\LawSearchService$SectionHit.class
+codexis\service\LawSearchService.class
+codexis\service\SearchService.class
+codexis\repo\LawRepository$1.class
+codexis\repo\CaseRepository$1.class
+codexis\repo\LawRepository$2.class
+codexis\controller\LawController.class
+codexis\model\CaseDocument.class
+codexis\service\LawSearchService$Result.class
+codexis\model\LawDocument.class
+codexis\service\SearchService$Result.class
+codexis\repo\LawRepository.class
+codexis\controller\SearchController.class
+codexis\ai\ReasoningClient.class

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="cs" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title th:text="${law != null ? law.title : 'Zákon nenalezen'}">Detail zákona</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    .muted { color:#666; }
+    .sec { padding:.5rem 0; border-bottom:1px solid #eee; }
+  </style>
+</head>
+<body>
+<a href="/laws">← zpět na seznam</a>
+<h1 th:text="${law.title}">Název zákona</h1>
+<div class="muted">
+  <span th:text="${law.abbr}">ABBR</span> — <span th:text="${law.designation}">zákon č. …</span>
+</div>
+<p th:text="${law.text}">Popis...</p>
+<h3>Paragrafy</h3>
+<div th:if="${law.sections == null || #lists.isEmpty(law.sections)}" class="muted">Bez strukturovaných sekcí.</div>
+<div th:each="s: ${law.sections}" class="sec">
+  <strong th:text="${s.id}">§ …</strong>
+  <div class="muted" th:text="${s.heading}">Nadpis</div>
+  <div th:text="${s.text}">Text paragrafu…</div>
+</div>
+</body>
+</html>
