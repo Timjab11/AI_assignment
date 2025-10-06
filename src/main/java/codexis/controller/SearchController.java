@@ -3,18 +3,22 @@ package codexis.controller;
 import codexis.ai.ReasoningClient;
 import codexis.service.SearchService;
 import codexis.service.LawSearchService;
+import codexis.model.LawDocument;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Controller
 public class SearchController {
     private final SearchService service;
     private final LawSearchService lawService;
     private final ReasoningClient reasoning = new ReasoningClient();
+    private final ObjectMapper mapper = new ObjectMapper();
 
     public SearchController(SearchService service, LawSearchService lawService) { this.service = service; this.lawService = lawService; }
 
@@ -30,7 +34,7 @@ public class SearchController {
     var sectionHits = empty ? java.util.List.<codexis.service.LawSearchService.SectionHit>of() : lawService.searchSections(q, Math.min(10, limit), 3, 10);
         model.addAttribute("results", caseResults);
         model.addAttribute("lawResults", lawResults);
-    model.addAttribute("sectionHits", sectionHits);
+        model.addAttribute("sectionHits", sectionHits);
 
         // If a query is present, invoke the reasoning model with top evidence
         if (!empty) {
@@ -64,6 +68,13 @@ public class SearchController {
             String answer = reasoning.chatReason(sys, user)
                     .orElse("(Reasoning model není nastaven – nastav OPENAI_API_KEY nebo Azure OpenAI proměnné a obnov vyhledávání.)");
             model.addAttribute("answer", answer);
+
+            // AI-driven law selection with explanation (top candidates -> AI selection)
+            try {
+                var selection = aiSelectLaws(q, lawResults, sectionHits, Math.min(5, limit));
+                model.addAttribute("aiLawSelection", selection.selected);
+                model.addAttribute("aiLawExplanation", selection.explanation);
+            } catch (Exception ignored) { }
         }
         return "index";
     }
@@ -131,5 +142,98 @@ public class SearchController {
         "answer", answer,
         "sections", hits.stream().limit(safe).toList()
     );
+    }
+
+    @GetMapping(value = "/api/search-laws-ai", produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public Object searchLawsAI(@RequestParam("q") String q,
+                               @RequestParam(value = "limit", required = false, defaultValue = "3") int limit) {
+        int safe = Math.max(1, Math.min(10, limit));
+        var lawResults = lawService.search(q, Math.max(10, safe));
+        var sectionHits = lawService.searchSections(q, Math.max(10, safe), 3, 20);
+        var sel = aiSelectLaws(q, lawResults, sectionHits, safe);
+        return java.util.Map.of(
+                "query", q,
+                "selected", sel.selected,
+                "explanation", sel.explanation
+        );
+    }
+
+    private static record Selection(java.util.List<LawDocument> selected, String explanation) {}
+
+    private Selection aiSelectLaws(String q,
+                                   java.util.List<codexis.service.LawSearchService.Result> lawResults,
+                                   java.util.List<codexis.service.LawSearchService.SectionHit> sectionHits,
+                                   int limit) {
+        // Build candidate summary for the model
+        java.util.LinkedHashMap<String, LawDocument> byId = new java.util.LinkedHashMap<>();
+        for (var r : lawResults) {
+            var law = r.law();
+            if (law != null && law.getId() != null) byId.putIfAbsent(law.getId(), law);
+        }
+        // Attach one example section per law when available
+        java.util.Map<String, String> exampleSectionText = new java.util.HashMap<>();
+        for (var h : sectionHits) {
+            if (h.law() != null && h.law().getId() != null && h.section() != null && !exampleSectionText.containsKey(h.law().getId())) {
+                String snippet = (h.section().getId() != null ? h.section().getId()+": " : "") + (h.section().getText() != null ? h.section().getText() : "");
+                exampleSectionText.put(h.law().getId(), trim(snippet, 500));
+            }
+        }
+        StringBuilder cand = new StringBuilder();
+        cand.append("Kandidátní zákony (JSON-like, pouze pro čtení):\n");
+        cand.append("[");
+        boolean first = true;
+        for (var e : byId.entrySet()) {
+            var d = e.getValue();
+            if (!first) cand.append(", ");
+            first = false;
+            String title = d.getTitle() == null ? "" : d.getTitle();
+            String abbr = d.getAbbr() == null ? "" : d.getAbbr();
+            String des = d.getDesignation() == null ? "" : d.getDesignation();
+            String ex = exampleSectionText.getOrDefault(d.getId(), d.getText() == null ? "" : trim(d.getText(), 300));
+            cand.append("{id:'").append(d.getId()).append("', title:'").append(title.replace("'","\'"))
+                .append("', abbr:'").append(abbr.replace("'","\'"))
+                .append("', designation:'").append(des.replace("'","\'"))
+                .append("', example:'").append(ex.replace("'","\'"))
+                .append("'}");
+        }
+        cand.append("]\n");
+
+        String sys = "Jsi právní AI asistent. Vyber nejrelevantnější české zákony k dotazu a krátce vysvětli, proč.";
+        String user = "Dotaz: " + q + "\n" + cand +
+                "\nÚkol: Vyber TOP " + limit + " zákony. Odpověz POUZE jako minifikovaný JSON tohoto tvaru: {\"selectedLawIds\":[...],\"explanation\":\"krátké vysvětlení\"}. Bez dalšího textu.";
+
+        java.util.List<LawDocument> selected = new java.util.ArrayList<>();
+        String explanation = null;
+        try {
+            String out = reasoning.chatReason(sys, user).orElse("");
+            // Extract first JSON object in output
+            int s = out.indexOf('{'); int e = out.lastIndexOf('}');
+            if (s >= 0 && e > s) {
+                String json = out.substring(s, e+1);
+                JsonNode root = mapper.readTree(json);
+                java.util.HashSet<String> ids = new java.util.HashSet<>();
+                if (root.has("selectedLawIds") && root.get("selectedLawIds").isArray()) {
+                    for (JsonNode n : root.get("selectedLawIds")) {
+                        if (n.isTextual()) ids.add(n.asText());
+                    }
+                }
+                if (root.has("explanation")) explanation = root.get("explanation").asText(null);
+                for (String id : ids) {
+                    var d = byId.get(id);
+                    if (d != null) selected.add(d);
+                }
+            }
+        } catch (Exception ignored) { }
+        // Fallback when AI selection failed
+        if (selected.isEmpty()) {
+            for (var r : lawResults) {
+                if (r.law() != null) selected.add(r.law());
+                if (selected.size() >= limit) break;
+            }
+            if (explanation == null) explanation = "Výběr podle tradiční relevance (bez AI); zkuste znovu pro AI vysvětlení.";
+        }
+        if (selected.size() > limit) selected = selected.subList(0, limit);
+        return new Selection(selected, explanation);
     }
 }

@@ -23,6 +23,18 @@
     <h3>AI odpověď</h3>
     <div class="res" th:text="${answer}">Zde bude odpověď modelu…</div>
   </div>
+  <div th:if="${aiLawSelection}">
+    <h3>AI výběr zákonů</h3>
+    <div class="res" th:if="${aiLawExplanation}" th:text="${aiLawExplanation}">Vysvětlení…</div>
+    <div th:each="l: ${aiLawSelection}" class="res">
+      <a th:href="@{'/laws/' + ${l.id}}"><strong th:text="${l.title}">Zákon</strong></a>
+      <div class="muted">
+        <span th:text="${l.abbr}">ABBR</span>
+        — <span th:text="${l.designation}">zákon č.…</span>
+      </div>
+      <div th:text="${#strings.abbreviate(l.text, 240)}">Ukázka…</div>
+    </div>
+  </div>
   <div th:if="${!#lists.isEmpty(results)}">
     <h3>Výsledky</h3>
     <div th:each="r: ${results}" class="res">
